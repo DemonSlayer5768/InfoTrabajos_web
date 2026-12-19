@@ -22,6 +22,8 @@ import {
   Zap,
 } from "lucide-react";
 
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+
 const categories = [
   { name: "Plomería", icon: Wrench },
   { name: "Electricidad", icon: Zap },
@@ -38,14 +40,16 @@ const stats = [
   { value: "4.8/5", label: "calificación promedio", icon: Star },
 ];
 
+const svgLogo = "/logo.svg"; // Ruta al archivo SVG del logo
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [service, setService] = useState("");
   const [location, setLocation] = useState("");
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground">
-      <header className="relative z-20 border-b border-border/70 bg-background/90 backdrop-blur-md">
+    <main className="min-h-screen overflow-hidden bg-bg text-text">
+      <header className="relative z-20 border-b border-border/70 bg-bg/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
           <a
             href="#inicio"
@@ -53,14 +57,18 @@ export default function Home() {
             aria-label="InfoTrabajos, inicio"
           >
             <span className="brand-mark">
-              <span></span> {/* colocar logo de InfoTrabajos */}
+              <img
+                src={svgLogo}
+                alt="Logo de InfoTrabajos"
+                className="h-8 w-8"
+              />
             </span>
             <span className="text-xl font-bold tracking-tight text-primary sm:text-2xl">
-              Info<span className="text-accent">Trabajos</span>
+              Info<span className="text-warning">Trabajos</span>
             </span>
           </a>
           <nav
-            className="hidden items-center gap-8 text-sm font-semibold text-muted-foreground lg:flex"
+            className="hidden items-center gap-8 text-sm font-semibold text-text-muted lg:flex"
             aria-label="Navegación principal"
           >
             <a className="nav-link active" href="#inicio">
@@ -81,15 +89,18 @@ export default function Home() {
             <a className="nav-link" href="#contacto">
               Contacto
             </a>
+
+            <ThemeToggle />
           </nav>
+          <nav className="hidden items-center gap-4 lg:flex"></nav>
           <div className="hidden items-center gap-4 lg:flex">
             <Link to="/auth/signin">
-              <button className="cursor-pointer text-sm font-bold text-primary transition-colors hover:text-accent">
+              <button className="cursor-pointer text-sm font-bold text-text transition-colors hover:text-primary-hover">
                 Iniciar sesión
               </button>
             </Link>
             <Link to="/auth/register">
-              <button className="cursor-pointer rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/15 transition hover:-translate-y-0.5 hover:bg-primary/90">
+              <button className="cursor-pointer rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/15 transition hover:-translate-y-0.5 hover:bg-primary-hover">
                 Regístrate
               </button>
             </Link>
@@ -103,11 +114,12 @@ export default function Home() {
           </button>
         </div>
         {menuOpen && (
-          <nav className="flex flex-col gap-4 border-t border-border bg-background px-5 py-5 lg:hidden">
+          <nav className="flex flex-col gap-4 border-t border-border bg-bg px-5 py-5 lg:hidden">
             <a href="#como-funciona">Cómo funciona</a>
             <a href="#categorias">Buscar servicios</a>
             <a href="#profesionales">Para profesionales</a>
             <a href="#contacto">Contacto</a>
+            <ThemeToggle />
           </nav>
         )}
       </header>
@@ -122,9 +134,9 @@ export default function Home() {
             <h1 className="mt-6 max-w-2xl text-balance text-5xl font-black leading-[0.98] tracking-[-0.055em] text-primary sm:text-6xl lg:text-7xl">
               Encuentra ayuda.
               <br />
-              <span className="text-accent">Haz que pase.</span>
+              <span className="text-warning">Haz que pase.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-pretty text-lg leading-8 text-muted-foreground">
+            <p className="mt-7 max-w-xl text-pretty text-lg leading-8 text-text-muted">
               Conecta con profesionales verificados para cualquier tarea, grande
               o pequeña. Cotiza, compara y elige con total confianza.
             </p>
@@ -133,10 +145,13 @@ export default function Home() {
                 <Search size={19} /> Buscar un servicio <ArrowRight size={17} />
               </a>
               <a href="#profesionales" className="button-secondary">
-                <BriefcaseBusiness size={18} /> Ofrecer mis servicios
+                <BriefcaseBusiness size={18} className="text-white " />
+                <span className="text-text hover:text-primary-hover">
+                  Ofrecer mis servicios
+                </span>
               </a>
             </div>
-            <div className="mt-9 flex items-center gap-3 text-sm text-muted-foreground">
+            <div className="mt-9 flex items-center gap-3 text-sm text-text-muted">
               <div className="avatar-stack">
                 <span>LM</span>
                 <span>CR</span>
@@ -144,7 +159,7 @@ export default function Home() {
                 <span>+</span>
               </div>
               <div>
-                <strong className="block text-primary">
+                <strong className="block text-text">
                   Más de 10,000 personas ya confían
                 </strong>
                 <span className="flex items-center gap-1">
@@ -193,17 +208,17 @@ export default function Home() {
           id="buscar"
           className="search-panel mx-auto max-w-6xl px-5 lg:px-8"
         >
-          <div className="flex flex-col gap-5 rounded-2xl bg-card p-5 shadow-2xl shadow-primary/10 md:p-6">
+          <div className="flex flex-col gap-5 rounded-2xl bg-surface p-5 shadow-2xl shadow-primary/10 md:p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-warning">
                   Empieza aquí
                 </p>
                 <h2 className="mt-1 text-xl font-extrabold text-primary">
                   ¿Qué necesitas resolver?
                 </h2>
               </div>
-              <div className="hidden items-center gap-2 text-sm text-muted-foreground sm:flex">
+              <div className="hidden items-center gap-2 text-sm text-text-muted sm:flex">
                 <ShieldCheck size={18} className="text-success" /> Sin
                 compromisos
               </div>
@@ -249,7 +264,7 @@ export default function Home() {
           </div>
           <a
             href="#buscar"
-            className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-accent"
+            className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-hover"
           >
             Ver todos los servicios <ArrowRight size={16} />
           </a>
@@ -269,7 +284,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
           {stats.map(({ value, label, icon: Icon }) => (
             <div className="stat" key={label}>
-              <Icon size={25} className="text-accent" />
+              <Icon size={25} className="text-warning" />
               <div>
                 <strong>{value}</strong>
                 <span>{label}</span>
@@ -288,7 +303,7 @@ export default function Home() {
           <h2 className="section-title">
             Resolverlo es más fácil de lo que imaginas.
           </h2>
-          <p className="mt-5 max-w-md text-base leading-7 text-muted-foreground">
+          <p className="mt-5 max-w-md text-base leading-7 text-text-muted">
             Te acompañamos en cada paso para que encuentres a la persona ideal
             para tu proyecto.
           </p>
@@ -336,7 +351,7 @@ export default function Home() {
       >
         <div className="flex flex-col justify-between gap-9 md:flex-row md:items-center">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-accent">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-warning">
               Tu talento tiene espacio
             </p>
             <h2 className="mt-3 max-w-xl text-3xl font-black tracking-tight sm:text-4xl">
@@ -357,10 +372,10 @@ export default function Home() {
         </div>
       </section>
 
-      <footer id="contacto" className="border-t border-border bg-muted/40">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-8">
-          <span className="font-bold text-primary">
-            Info<span className="text-accent">Trabajos</span>
+      <footer id="contacto" className="border-t border-border bg-surface-2">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 text-sm text-text-muted sm:flex-row sm:items-center sm:justify-between lg:px-8">
+          <span className="font-bold text-text">
+            Info<span className="text-warning">Trabajos</span>
           </span>
           <span>Conectamos talento con oportunidades.</span>
           <span>© 2026 InfoTrabajos</span>

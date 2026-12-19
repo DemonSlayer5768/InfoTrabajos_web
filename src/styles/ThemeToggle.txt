@@ -1,0 +1,41 @@
+/* ===== DARK THEME ===== */
+--color-bg: #1a1930; /* fondo general (derivado, un poco más oscuro que #252440) */
+--color-surface: #252440; /* tarjetas, paneles  ← tu color */
+--color-surface-2: #2d2c55; /* hover, inputs      ← tu color */
+--color-border: #3a3970; /* bordes sutiles */
+--color-border-strong: #4a48a0;
+
+--color-primary: #2823bc; /* acento principal   ← tu color */
+--color-primary-hover: #3b36e0;
+--color-primary-active: #2f2c9b; /* ← tu color */
+
+--color-text: #edecf7; /* texto principal */
+--color-text-muted: #a8a6cc; /* texto secundario */
+--color-text-subtle: #7b79a3;
+
+--color-success: #3dd68c;
+--color-warning: #f5b759;
+--color-danger: #f2555a;
+--color-info: #5b9dff;
+
+
+
+/* ===== LIGHT THEME ===== */
+--color-bg:            #F7F6FC;  /* fondo general con tinte lavanda muy suave */
+--color-surface:       #FFFFFF;  /* tarjetas */
+--color-surface-2:     #EFEDFA;  /* hover, inputs */
+--color-border:        #DDD9F0;
+--color-border-strong: #B8B3E0;
+
+--color-primary:       #2823BC;  /* mismo acento, funciona en claro */
+--color-primary-hover: #302C9B;  /* ← tu color (más oscuro = hover en claro) */
+--color-primary-active:#2F2C79;  /* ← tu color */
+
+--color-text:          #1A1930;  /* texto principal (usa tu tono oscuro) */
+--color-text-muted:    #4E4C7A;
+--color-text-subtle:   #7B79A3;
+
+--color-success:       #1B9E5F;
+--color-warning:       #C98A1B;
+--color-danger:        #D6363B;
+--color-info:          #2F6FD6;

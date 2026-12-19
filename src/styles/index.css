@@ -1,0 +1,180 @@
+/* @import "tailwindcss";
+@config "../../tailwind.config.js";
+
+:root,
+.dark {
+  color-scheme: dark;
+  --c-bg: 26 25 48;
+  --c-surface: 37 36 64;
+  --c-surface-2: 45 44 85;
+  --c-border: 58 57 112;
+  --c-border-strong: 74 72 160;
+  --c-primary: 40 35 188;
+  --c-primary-hover: 59 54 224;
+  --c-primary-foreground: 237 236 247;
+  --c-warning-foreground: 26 25 48;
+  --c-text: 237 236 247;
+  --c-text-muted: 168 166 204;
+  --c-text-subtle: 123 121 163;
+  --c-success: 61 214 140;
+  --c-warning: 245 183 89;
+  --c-danger: 242 85 90;
+  --c-info: 91 157 255;
+}
+
+.light {
+  color-scheme: light;
+  --c-bg: 247 246 252;
+  --c-surface: 255 255 255;
+  --c-surface-2: 239 237 250;
+  --c-border: 221 217 240;
+  --c-border-strong: 184 179 224;
+  --c-primary: 40 35 188;
+  --c-primary-hover: 48 44 155;
+  --c-primary-foreground: 255 255 255;
+  --c-warning-foreground: 26 25 48;
+  --c-text: 26 25 48;
+  --c-text-muted: 78 76 122;
+  --c-text-subtle: 123 121 163;
+  --c-success: 27 158 95;
+  --c-warning: 201 138 27;
+  --c-danger: 214 54 59;
+  --c-info: 47 111 214;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    min-height: 100%;
+    background-color: rgb(var(--c-bg));
+  }
+
+  body {
+    min-height: 100vh;
+    @apply bg-bg text-text;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+}
+
+.auth-grid {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, rgb(var(--c-primary)) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, rgb(var(--c-primary)) 5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+} */
+
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+
+/* =========================================
+   DARK THEME - ARCTIC / ELECTRIC SLATE
+========================================= */
+
+:root,
+.dark {
+  color-scheme: dark;
+
+  --c-bg: 17 23 35;
+  --c-surface: 25 34 50;
+  --c-surface-2: 35 48 68;
+
+  --c-border: 53 72 98;
+  --c-border-strong: 71 127 168;
+
+  /* Primary */
+  --c-primary: 105 182 208;
+  --c-primary-hover: 145 210 228;
+  --c-primary-foreground: 14 29 40;
+
+  --c-warning-foreground: 39 32 20;
+
+  --c-text: 235 246 250;
+  --c-text-muted: 174 199 214;
+  --c-text-subtle: 132 160 181;
+
+  --c-success: 75 211 157;
+  --c-warning: 231 174 102;
+  --c-danger: 245 105 119;
+  --c-info: 105 182 208;
+}
+
+/* =========================================
+   LIGHT THEME - ARCTIC / FRESH BLUE
+========================================= */
+
+.light {
+  color-scheme: light;
+
+  --c-bg: 241 248 251;
+  --c-surface: 255 255 255;
+  --c-surface-2: 220 239 245;
+
+  --c-border: 194 220 230;
+  --c-border-strong: 105 182 208;
+
+  /* Primary */
+  --c-primary: 52 94 139;
+  --c-primary-hover: 43 78 119;
+  --c-primary-foreground: 255 255 255;
+
+  --c-warning-foreground: 52 40 20;
+
+  --c-text: 25 42 59;
+  --c-text-muted: 83 108 132;
+  --c-text-subtle: 119 145 166;
+
+  --c-success: 27 155 104;
+  --c-warning: 190 125 39;
+  --c-danger: 211 65 83;
+  --c-info: 48 135 173;
+}
+
+/* =========================================
+   BASE
+========================================= */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    min-height: 100%;
+    background-color: rgb(var(--c-bg));
+  }
+
+  body {
+    min-height: 100vh;
+    @apply bg-bg text-text;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+}
+
+/* =========================================
+   AUTH BACKGROUND GRID
+========================================= */
+
+.auth-grid {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, rgb(var(--c-primary)) 10%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, rgb(var(--c-primary)) 10%, transparent) 1px,
+      transparent 1px
+    );
+
+  background-size: 48px 48px;
+}

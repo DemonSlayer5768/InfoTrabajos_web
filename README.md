@@ -34,6 +34,8 @@ infotrabajos-web/
 │   ├── components/
 │   │   ├── layout/             # Layouts reutilizables del sistema
 │   │   └── ui/                 # Componentes UI reutilizables (botones, inputs, etc.)
+│   ├── hooks/
+│   │   └── useTheme.ts         # Estado y persistencia del tema visual
 │   ├── features/
 │   │   ├── auth/
 │   │   │   ├── components/     # Componentes específicos de autenticación
@@ -47,7 +49,7 @@ infotrabajos-web/
 │   ├── routes/
 │   │   └── index.tsx           # Definición centralizada de rutas
 │   └── styles/
-│       ├── auth.css            # Estilos de autenticación
+│       ├── index.css           # Paletas y estilos globales
 │       └── home.css            # Estilos de la landing page
 ├── index.html                  # HTML base de Vite
 ├── package.json                # Scripts, dependencias y configuración del proyecto
@@ -132,7 +134,28 @@ Contiene utilidades reutilizables.
 Archivos CSS globales o por módulo visual.
 
 - `home.css` → estilos de la landing page
-- `auth.css` → estilos del flujo de autenticación
+- `index.css` → paletas de tema y estilos globales
+
+## Temas claro y oscuro
+
+La aplicación inicia en **tema oscuro** y permite alternar entre ambos temas con
+el botón de tema. La selección se guarda en `localStorage` con la clave `theme`
+y se conserva al navegar o recargar la aplicación.
+
+Las paletas se definen como variables CSS RGB (`R G B`) en
+`src/styles/index.css`: `:root` y `.dark` establecen la paleta oscura, mientras
+que `.light` define la paleta clara. También se incluyen colores semánticos de
+contraste para texto sobre los fondos primario y de advertencia. Tailwind carga
+`tailwind.config.js` desde esa hoja y expone las variables como utilidades
+semánticas, por ejemplo:
+`bg-bg`, `bg-surface`, `text-text`, `text-text-muted`, `border-border`,
+`bg-primary`, `text-success` y `text-danger`.
+
+El hook `src/hooks/useTheme.ts` expone `{ theme, toggle }` y aplica la clase del
+tema activo al elemento raíz del documento. El componente reutilizable
+`src/components/ui/ThemeToggle.tsx` ofrece el control para cambiarlo. Al crear
+pantallas o componentes, usa las utilidades semánticas en lugar de colores
+fijos para mantener la apariencia consistente en los dos temas.
 
 ### src/assets
 
@@ -185,3 +208,7 @@ Para seguir creciendo sin duplicación, conviene continuar con:
 ## Conclusión
 
 El proyecto ya tiene una buena base de React + Vite y una estructura mejor organizada. La separación por features y rutas centralizadas es un buen punto de partida para que la app crezca sin volverse difícil de mantener.
+
+## paleta de colores
+
+- #CDE9EC, #AAC3D2, #8CA0B6, #72819B, #515F7C
