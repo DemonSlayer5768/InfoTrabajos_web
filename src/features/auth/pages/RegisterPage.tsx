@@ -1,6 +1,5 @@
-"use client";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
   ArrowRight,
@@ -30,6 +29,7 @@ function Logo() {
 }
 
 export default function Register() {
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -56,13 +56,27 @@ export default function Register() {
 
     try {
       const result = await registerUser(data);
+      const roles = result.user.roles;
+      const isWorker = roles.includes("WORKER");
+      const isClient = roles.includes("CLIENT");
+
+      form.reset();
+      // console.log("Respuesta:", result);
+
+      // guardar el token:
+      localStorage.setItem("accessToken", result.accessToken);
+      localStorage.setItem("refreshToken", result.refreshToken);
 
       setSuccess("Cuenta creada correctamente");
-      form.reset();
-      console.log("Respuesta:", result);
 
-      // Aquí normalmente guardarías el token:
-      // localStorage.setItem("accessToken", result.accessToken);
+      if (isWorker && !isClient) {
+        navigate("/dashboard/worker");
+      } else if (isClient && !isWorker) {
+        navigate("/dashboard/client");
+      } else {
+        // BOTH: elige uno por defecto, o muestra un selector de modo
+        navigate("/dashboard/client"); // o "/dashboard/client" de manera predeterminada
+      }
     } catch (err) {
       setError(
         err instanceof Error

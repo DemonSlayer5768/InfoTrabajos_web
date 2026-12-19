@@ -59,7 +59,7 @@ const recommended = [
   },
 ];
 
-export default function DashCliente() {
+export default function DashboardClient() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   return (
@@ -74,7 +74,7 @@ export default function DashCliente() {
       <div className="flex min-h-screen">
         <Sidebar open={menuOpen} close={() => setMenuOpen(false)} />
         <main className="min-w-0 flex-1">
-          <header className="flex h-[76px] items-center justify-between border-b border-border bg-surface px-5 sm:px-8 lg:px-10">
+          <header className="flex h-19 items-center justify-between border-b border-border bg-surface px-5 sm:px-8 lg:px-10">
             <button
               onClick={() => setMenuOpen(true)}
               className="rounded-xl p-2 text-text-muted hover:bg-surface-2 lg:hidden"

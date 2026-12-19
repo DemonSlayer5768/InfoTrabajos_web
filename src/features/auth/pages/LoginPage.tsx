@@ -6,23 +6,66 @@ import {
   Eye,
   EyeOff,
   LockKeyhole,
+  LoaderCircle,
   Mail,
   Sparkles,
 } from "lucide-react";
 
 import { Link, useNavigate } from "react-router-dom";
+import { loginUser } from "@/api/auth";
 
 export function LoginForm() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    navigate("/dashboard/client");
+    setLoading(true);
+    setError("");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
+
+    try {
+      const result = await loginUser(email, password);
+
+      localStorage.setItem("accessToken", result.accessToken);
+      localStorage.setItem("refreshToken", result.refreshToken);
+
+      const roles = result.user.roles;
+      const isWorker = roles.includes("WORKER");
+      const isClient = roles.includes("CLIENT");
+
+      if (isWorker && !isClient) {
+        navigate("/dashboard/worker");
+      } else if (isClient && !isWorker) {
+        navigate("/dashboard/client");
+      } else {
+        // BOTH
+        navigate("/dashboard/client");
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Ocurrió un error al iniciar sesión",
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+    <form
+      onSubmit={handleSubmit}
+      className="mt-7 space-y-4"
+      aria-busy={loading}
+    >
       <div className="space-y-2">
         <label htmlFor="email" className="text-sm font-bold text-text">
           Correo electrónico
@@ -45,10 +88,7 @@ export function LoginForm() {
       </div>
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label
-            htmlFor="password"
-            className="text-sm font-bold text-text"
-          >
+          <label htmlFor="password" className="text-sm font-bold text-text">
             Contraseña
           </label>
           <button
@@ -95,15 +135,33 @@ export function LoginForm() {
         />{" "}
         Mantener mi sesión iniciada
       </label>
+      {error && (
+        <div
+          role="alert"
+          className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger"
+        >
+          {error}
+        </div>
+      )}
       <button
         type="submit"
-        className="group flex h-13 w-full items-center justify-center gap-3 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover focus:outline-none focus:ring-4 focus:ring-primary/20"
+        disabled={loading}
+        className="group flex h-13 w-full items-center justify-center gap-3 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover focus:outline-none focus:ring-4 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-70"
       >
-        Iniciar sesión
-        <ArrowRight
-          aria-hidden="true"
-          className="size-4 transition-transform group-hover:translate-x-1"
-        />
+        {loading ? (
+          <>
+            <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
+            Ingresando...
+          </>
+        ) : (
+          <>
+            Iniciar sesión
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:translate-x-1"
+            />
+          </>
+        )}
       </button>
 
       <p className="text-center text-xs text-text-muted">
@@ -136,7 +194,7 @@ function Logo() {
 
 export function LoginVisualPanel() {
   return (
-    <section className="relative hidden min-h-[650px] overflow-hidden bg-surface-2 lg:flex lg:w-[50%] lg:flex-col lg:justify-between lg:p-10">
+    <section className="relative hidden min-h-162.5 overflow-hidden bg-surface-2 lg:flex lg:w-[50%] lg:flex-col lg:justify-between lg:p-10">
       <div className="auth-grid absolute inset-0 opacity-50" />
       <div className="relative z-10">
         <Logo />
@@ -173,7 +231,7 @@ export function LoginVisualPanel() {
       </div>
       <div
         aria-hidden="true"
-        className="absolute bottom-[-80px] right-[-50px] size-80 rounded-full border-[26px] border-warning/30"
+        className="absolute -bottom-20 -right-12.5 size-80 rounded-full border-26 border-warning/30"
       />
       <div
         aria-hidden="true"
@@ -208,7 +266,7 @@ export function LoginCard() {
 export default function LoginPage() {
   return (
     <main className="min-h-screen bg-bg px-0 py-0 sm:px-6 sm:py-6 lg:px-10 lg:py-10">
-      <div className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-7xl overflow-hidden bg-surface shadow-2xl shadow-primary/15 sm:rounded-[2rem]">
+      <div className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-7xl overflow-hidden bg-surface shadow-2xl shadow-primary/15 sm:rounded-4xl">
         <LoginVisualPanel />
         <LoginCard />
       </div>
