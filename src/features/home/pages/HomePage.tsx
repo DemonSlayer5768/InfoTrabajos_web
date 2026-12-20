@@ -94,7 +94,7 @@ export default function Home() {
           </nav>
           <nav className="hidden items-center gap-4 lg:flex"></nav>
           <div className="hidden items-center gap-4 lg:flex">
-            <Link to="/auth/signin">
+            <Link to="/auth/login">
               <button className="cursor-pointer text-sm font-bold text-text transition-colors hover:text-primary-hover">
                 Iniciar sesión
               </button>

@@ -7,7 +7,7 @@ import WorkerDashboardPage from "@/features/dashboard/pages/WorkerPage";
 
 export const routes = [
   { path: "/", element: <HomePage /> },
-  { path: "/auth/signin", element: <LoginPage /> },
+  { path: "/auth/login", element: <LoginPage /> },
   { path: "/auth/register", element: <RegisterPage /> },
   { path: "/dashboard/admin", element: <AdminDashboardPage /> },
   { path: "/dashboard/client", element: <ClientDashboardPage /> },

@@ -166,13 +166,11 @@ export function LoginForm() {
 
       <p className="text-center text-xs text-text-muted">
         ¿Aún no tienes una cuenta?{" "}
-        <Link to="/auth/register">
-          <button
-            type="button"
-            className="font-bold text-primary underline-offset-4 hover:underline cursor-pointer"
-          >
-            Regístrate gratis
-          </button>
+        <Link
+          to="/auth/register"
+          className="font-bold text-primary underline-offset-4 hover:underline"
+        >
+          Regístrate gratis
         </Link>
       </p>
     </form>

@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import {
   Bell,
@@ -12,8 +10,12 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import Sidebar from "@/components/Dashboards/SideBarClient";
+import { RequireAuth } from "@/components/RequireAuth";
+import type { Me } from "@/hooks/useAuth";
+import { logout } from "@/api/auth";
 
 const serviceRequests = [
   {
@@ -59,9 +61,30 @@ const recommended = [
   },
 ];
 
+function initialsFromName(name: string, lastName?: string) {
+  const a = name?.trim().charAt(0).toUpperCase() ?? "";
+  const b = lastName?.trim().charAt(0).toUpperCase() ?? "";
+  return `${a}${b}` || "U";
+}
+
 export default function DashboardClient() {
+  return (
+    <RequireAuth>
+      {(user) => <DashboardClientContent user={user} />}
+    </RequireAuth>
+  );
+}
+
+function DashboardClientContent({ user }: { user: Me }) {
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
+
+  async function handleLogout() {
+    await logout();
+    navigate("/auth/login", { replace: true });
+  }
+
   return (
     <div className="min-h-screen bg-bg text-text">
       {menuOpen && (
@@ -105,12 +128,18 @@ export default function DashboardClient() {
               <div className="h-8 w-px bg-border" />
               <button className="flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
-                  LM
+                  {initialsFromName(user.name, user.lastName)}
                 </div>
                 <span className="hidden text-sm font-semibold text-text sm:block">
-                  Lucía Méndez
+                  {user.name} {user.lastName}
                 </span>
                 <ChevronDown size={15} className="text-text-subtle" />
+              </button>
+              <button
+                onClick={handleLogout}
+                className="text-sm font-semibold text-text-muted hover:text-text"
+              >
+                Cerrar sesión
               </button>
             </div>
           </header>
@@ -124,7 +153,7 @@ export default function DashboardClient() {
                   Tu espacio de servicios
                 </p>
                 <h1 className="text-3xl font-bold tracking-tight text-text">
-                  Hola, Lucía
+                  Hola, {user.name}
                 </h1>
                 <p className="mt-2 text-sm text-text-muted">
                   Encontrá profesionales confiables para resolver lo que
