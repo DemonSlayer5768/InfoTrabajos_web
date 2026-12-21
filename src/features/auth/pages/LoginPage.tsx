@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import {
   ArrowRight,
   Eye,
@@ -13,17 +13,21 @@ import {
 
 import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "@/api/auth";
+import { TurnstileWidget } from "@/features/auth/components/TurnstileWidget";
 
 export function LoginForm() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+  const handleTurnstileExpire = useCallback(() => {
+    setTurnstileToken("");
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setLoading(true);
-    setError("");
 
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -31,8 +35,16 @@ export function LoginForm() {
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
 
+    if (!turnstileToken) {
+      setError("Completa la verificación de seguridad para continuar.");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+
     try {
-      const result = await loginUser(email, password);
+      const result = await loginUser(email, password, turnstileToken);
 
       localStorage.setItem("accessToken", result.accessToken);
       localStorage.setItem("refreshToken", result.refreshToken);
@@ -55,6 +67,8 @@ export function LoginForm() {
           ? err.message
           : "Ocurrió un error al iniciar sesión",
       );
+      setTurnstileToken("");
+      setTurnstileResetKey((current) => current + 1);
     } finally {
       setLoading(false);
     }
@@ -135,6 +149,11 @@ export function LoginForm() {
         />{" "}
         Mantener mi sesión iniciada
       </label>
+      <TurnstileWidget
+        key={turnstileResetKey}
+        onToken={setTurnstileToken}
+        onExpire={handleTurnstileExpire}
+      />
       {error && (
         <div
           role="alert"
@@ -145,8 +164,8 @@ export function LoginForm() {
       )}
       <button
         type="submit"
-        disabled={loading}
-        className="group flex h-13 w-full items-center justify-center gap-3 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover focus:outline-none focus:ring-4 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-70"
+        disabled={loading || !turnstileToken}
+        className="cursor-pointer group flex h-13 w-full items-center justify-center gap-3 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover focus:outline-none focus:ring-4 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {loading ? (
           <>

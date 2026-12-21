@@ -40,6 +40,7 @@ infotrabajos-web/
 │   │   └── useVerifyEmail.ts   # Lógica del flujo de verificación de correo
 │   ├── features/
 │   │   ├── auth/
+│   │   │   ├── components/     # TurnstileWidget
 │   │   │   └── pages/          # LoginPage, RegisterPage y VerifyEmail
 │   │   ├── dashboard/
 │   │   │   └── pages/          # Dashboards por rol
@@ -82,6 +83,7 @@ Es la capa principal de la arquitectura actual por funcionalidades.
 Contiene todo lo relacionado con la autenticación:
 
 - `pages/LoginPage.tsx` y `pages/RegisterPage.tsx` → inicio de sesión y registro
+- `components/TurnstileWidget.tsx` → verificación Turnstile requerida para el login
 - `pages/VerifyEmailPage.tsx` → conecta el hook de verificación con la vista
 - `pages/VerifyEmailView.tsx` → presentación del flujo de verificación
 
@@ -192,6 +194,20 @@ El registro abre `/verify-email?email=...` para mostrar el correo y permitir
 reenviar la verificación. El enlace enviado por el backend debe regresar a
 `/verify-email?token=...`; al confirmar el token, la aplicación guarda los
 tokens de sesión y redirige según el rol del usuario.
+
+## Configuración de Turnstile
+
+El inicio de sesión requiere un token de Cloudflare Turnstile. Configura la clave
+pública del sitio en `.env.local` en la raíz del frontend:
+
+```dotenv
+VITE_TURNSTILE_SITE_KEY="tu-clave-publica-del-sitio"
+```
+
+La clave pública se usa para renderizar `TurnstileWidget` en la pantalla de
+login. La clave secreta (`TURNSTILE_SECRET_KEY`) debe permanecer únicamente en
+el entorno de la API; nunca la agregues a variables `VITE_*`. Tras cambiar
+`.env.local`, reinicia el servidor de Vite.
 
 ## Scripts
 
