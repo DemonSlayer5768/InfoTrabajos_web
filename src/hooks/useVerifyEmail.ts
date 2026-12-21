@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { resendVerification, verifyEmail } from "@/api/auth";
+import { useAuth } from "@/hooks/useAuth";
 
 export type VerificationState = "waiting" | "ready" | "loading" | "error";
 
 export default function useVerifyEmail() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const { login } = useAuth();
   const token = searchParams.get("token");
   const email = searchParams.get("email");
   const [state, setState] = useState<VerificationState>(() =>
@@ -63,14 +65,15 @@ export default function useVerifyEmail() {
         throw new Error(result.message || "No se pudo verificar el correo.");
       }
 
-      localStorage.setItem("accessToken", result.accessToken);
-      localStorage.setItem("refreshToken", result.refreshToken);
+      login(result);
 
       const roles = result.user.roles;
       const destination =
-        roles.includes("WORKER") && !roles.includes("CLIENT")
-          ? "/dashboard/worker"
-          : "/dashboard/client";
+        roles.includes("ADMIN")
+          ? "/dashboard/admin"
+          : roles.includes("WORKER") && !roles.includes("CLIENT")
+            ? "/dashboard/worker"
+            : "/dashboard/client";
 
       navigate(destination, { replace: true });
     } catch (error) {

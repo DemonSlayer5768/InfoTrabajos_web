@@ -45,15 +45,3 @@ export async function tokenRefresh(refreshToken: string) {
     body: JSON.stringify({ refreshToken }),
   });
 }
-
-export async function logout() {
-  const refreshToken = localStorage.getItem("refreshToken");
-  if (refreshToken) {
-    await apiFetch("/auth/logout", {
-      method: "POST",
-      body: JSON.stringify({ refreshToken }),
-    }).catch(() => {});
-  }
-  localStorage.removeItem("accessToken");
-  localStorage.removeItem("refreshToken");
-}

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   Bell,
   CheckCircle2,
@@ -10,56 +9,12 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 
-import Sidebar from "@/components/Dashboards/SideBarClient";
+import Sidebar from "@/features/dashboard/components/ClientSidebar";
 import { RequireAuth } from "@/components/RequireAuth";
 import type { Me } from "@/hooks/useAuth";
-import { logout } from "@/api/auth";
-
-const serviceRequests = [
-  {
-    provider: "Carlos Fernández",
-    service: "Reparación de cañería",
-    date: "Solicitado hace 2 días",
-    status: "En camino",
-    color: "bg-warning/10 text-warning",
-    initials: "CF",
-  },
-  {
-    provider: "ElectroHogar",
-    service: "Instalación eléctrica",
-    date: "Visita confirmada para mañana",
-    status: "Confirmado",
-    color: "bg-success/10 text-success",
-    initials: "EH",
-  },
-  {
-    provider: "Pinturas del Sur",
-    service: "Pintura de interiores",
-    date: "Presupuesto recibido",
-    status: "Por revisar",
-    color: "bg-surface-2 text-text-muted",
-    initials: "PS",
-  },
-];
-
-const recommended = [
-  {
-    company: "Soluciones Gas",
-    role: "Revisión de calefón",
-    meta: "Desde $18.000 · 4.9 estrellas",
-    logo: "SG",
-    tone: "bg-info/10 text-info",
-  },
-  {
-    company: "Hogar en Orden",
-    role: "Limpieza profunda",
-    meta: "Desde $12.500 · Disponible hoy",
-    logo: "HO",
-    tone: "bg-primary/10 text-primary",
-  },
-];
+import { serviceRequests, recommended } from "@/features/dashboard/data/mockData";
+import { useDashboardControls } from "@/features/dashboard/hooks/useDashboardControls";
 
 function initialsFromName(name: string, lastName?: string) {
   const a = name?.trim().charAt(0).toUpperCase() ?? "";
@@ -69,21 +24,21 @@ function initialsFromName(name: string, lastName?: string) {
 
 export default function DashboardClient() {
   return (
-    <RequireAuth>
+    <RequireAuth roles={["CLIENT"]}>
       {(user) => <DashboardClientContent user={user} />}
     </RequireAuth>
   );
 }
 
 function DashboardClientContent({ user }: { user: Me }) {
-  const navigate = useNavigate();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [query, setQuery] = useState("");
-
-  async function handleLogout() {
-    await logout();
-    navigate("/auth/login", { replace: true });
-  }
+  const {
+    menuOpen,
+    setMenuOpen,
+    query,
+    setQuery,
+    logoutError,
+    handleLogout,
+  } = useDashboardControls();
 
   return (
     <div className="min-h-screen bg-bg text-text">
@@ -118,6 +73,7 @@ function DashboardClientContent({ user }: { user: Me }) {
               />
             </div>
             <div className="ml-auto flex items-center gap-4">
+              {logoutError && <span role="alert" className="text-xs text-danger">{logoutError}</span>}
               <button
                 className="relative rounded-xl p-2 text-text-muted hover:bg-surface-2"
                 aria-label="Notificaciones"

@@ -1,217 +1,14 @@
 # InfoTrabajos Web
 
-Aplicación web de React + TypeScript para la plataforma InfoTrabajos, orientada a conectar clientes con profesionales y gestionar diferentes tipos de dashboard según el rol.
+Frontend de InfoTrabajos construido con React, TypeScript y Vite. La aplicación
+incluye landing pública, registro, inicio de sesión, verificación de correo y
+dashboards protegidos por rol.
 
-## Stack principal
+## Stack y comandos
 
-- React 19
-- Vite
-- TypeScript
-- React Router DOM
-- Tailwind CSS
+- React 19, React Router y TypeScript
+- Vite 8 y Tailwind CSS 4
 - Lucide React
-- Base UI
-
-## Objetivo del proyecto
-
-La app está pensada para manejar:
-
-- landing page pública con información del producto
-- registro e inicio de sesión
-- verificación de correo y navegación por roles (cliente, worker, administrador)
-- dashboards específicos por tipo de usuario
-- futuras funcionalidades de servicios, cotizaciones y perfiles
-
-## Estructura del proyecto
-
-```text
-infotrabajos-web/
-├── public/                     # Archivos públicos estáticos
-├── src/
-│   ├── App.tsx                 # Componente raíz y montaje del router
-│   ├── main.tsx                # Punto de entrada de React
-│   ├── assets/                 # Imágenes, iconos y recursos estáticos
-│   ├── api/                    # Cliente HTTP, endpoints y tipos de API
-│   ├── components/
-│   │   ├── layout/             # Layouts reutilizables del sistema
-│   │   └── ui/                 # Componentes UI reutilizables (botones, inputs, etc.)
-│   ├── hooks/
-│   │   ├── useTheme.ts         # Estado y persistencia del tema visual
-│   │   └── useVerifyEmail.ts   # Lógica del flujo de verificación de correo
-│   ├── features/
-│   │   ├── auth/
-│   │   │   ├── components/     # TurnstileWidget
-│   │   │   └── pages/          # LoginPage, RegisterPage y VerifyEmail
-│   │   ├── dashboard/
-│   │   │   └── pages/          # Dashboards por rol
-│   │   └── home/
-│   │       └── pages/          # HomePage.tsx
-│   ├── lib/
-│   │   └── utils.ts            # Helpers generales (ej. cn)
-│   ├── routes/
-│   │   └── index.tsx           # Definición centralizada de rutas
-│   └── styles/
-│       ├── index.css           # Paletas y estilos globales
-│       └── home.css            # Estilos de la landing page
-├── index.html                  # HTML base de Vite
-├── package.json                # Scripts, dependencias y configuración del proyecto
-├── tsconfig.json               # Configuración principal de TypeScript
-├── tsconfig.app.json           # Configuración TS para aplicación
-├── tsconfig.node.json          # Configuración TS para Vite/Node
-├── vite.config.ts              # Configuración de Vite y aliases
-├── .oxlintrc.json              # Reglas de linting
-├── README.md                   # Documentación del proyecto
-└── package-lock.json           # Lockfile de dependencias
-```
-
-## Qué hace cada carpeta
-
-### src/App.tsx
-
-Es el componente principal que monta el router de la aplicación. Aquí se registran las rutas de navegación y se renderiza la vista correspondiente según la URL.
-
-### src/main.tsx
-
-Archivo de entrada de la aplicación. Crea el árbol de React y monta la app dentro del elemento `#root` de `index.html`.
-
-### src/features
-
-Es la capa principal de la arquitectura actual por funcionalidades.
-
-#### src/features/auth
-
-Contiene todo lo relacionado con la autenticación:
-
-- `pages/LoginPage.tsx` y `pages/RegisterPage.tsx` → inicio de sesión y registro
-- `components/TurnstileWidget.tsx` → verificación Turnstile requerida para el login
-- `pages/VerifyEmailPage.tsx` → conecta el hook de verificación con la vista
-- `pages/VerifyEmailView.tsx` → presentación del flujo de verificación
-
-#### src/features/home
-
-Contiene la landing page principal y sus secciones:
-
-- hero section
-- buscador de servicios
-- categorías
-- beneficios
-- CTA de registro
-
-#### src/features/dashboard
-
-Contiene los dashboards por tipo de usuario:
-
-- administrador
-- cliente
-- worker
-
-Cada dashboard sirve como punto de inicio para modularizar contenido futuro por rol.
-
-### src/api
-
-Contiene el cliente HTTP (`client.ts`), las funciones de autenticación (`auth.ts`)
-y los tipos de datos intercambiados con el backend (`types.ts`). El cliente API
-usa actualmente `http://localhost:3000/api` como URL base.
-
-### src/hooks
-
-Contiene hooks reutilizables de la aplicación:
-
-- `useTheme.ts` → estado y persistencia del tema visual
-- `useVerifyEmail.ts` → parámetros de la URL, verificación del correo y reenvío
-
-### src/routes
-
-Centraliza la configuración de rutas para evitar que la navegación quede dispersa en cada vista o archivo.
-
-#### index.tsx
-
-Exporta un arreglo de rutas con:
-
-- `path`
-- `element`
-
-Esto permite mantener una base más ordenada cuando la app crece.
-
-### src/components
-
-Aquí van reutilizaciones visuales de la UI global.
-
-- `layout/` → contenedores, shell principal, headers o layouts compartidos
-- `ui/` → botones, inputs, cards, etc.
-
-### src/lib
-
-Contiene utilidades reutilizables.
-
-- `utils.ts` incluye helpers como `cn` para combinar clases CSS con Tailwind y resolver conflictos entre estilos.
-
-### src/styles
-
-Archivos CSS globales o por módulo visual.
-
-- `home.css` → estilos de la landing page
-- `index.css` → paletas de tema y estilos globales
-
-## Temas claro y oscuro
-
-La aplicación inicia en **tema oscuro** y permite alternar entre ambos temas con
-el botón de tema. La selección se guarda en `localStorage` con la clave `theme`
-y se conserva al navegar o recargar la aplicación.
-
-Las paletas se definen como variables CSS RGB (`R G B`) en
-`src/styles/index.css`: `:root` y `.dark` establecen la paleta oscura, mientras
-que `.light` define la paleta clara. También se incluyen colores semánticos de
-contraste para texto sobre los fondos primario y de advertencia. Tailwind carga
-`tailwind.config.js` desde esa hoja y expone las variables como utilidades
-semánticas, por ejemplo:
-`bg-bg`, `bg-surface`, `text-text`, `text-text-muted`, `border-border`,
-`bg-primary`, `text-success` y `text-danger`.
-
-El hook `src/hooks/useTheme.ts` expone `{ theme, toggle }` y aplica la clase del
-tema activo al elemento raíz del documento. El componente reutilizable
-`src/components/ui/ThemeToggle.tsx` ofrece el control para cambiarlo. Al crear
-pantallas o componentes, usa las utilidades semánticas en lugar de colores
-fijos para mantener la apariencia consistente en los dos temas.
-
-### src/assets
-
-Lugar para imágenes, logos o recursos gráficos que se reutilicen por la aplicación.
-
-## Rutas actuales
-
-Actualmente la app define estas rutas principales:
-
-- `/` → Home
-- `/auth/login` → Inicio de sesión
-- `/auth/register` → Registro
-- `/verify-email` → Verificación de correo
-- `/dashboard/admin` → Dashboard del administrador
-- `/dashboard/client` → Dashboard del cliente
-- `/dashboard/worker` → Dashboard del worker
-
-El registro abre `/verify-email?email=...` para mostrar el correo y permitir
-reenviar la verificación. El enlace enviado por el backend debe regresar a
-`/verify-email?token=...`; al confirmar el token, la aplicación guarda los
-tokens de sesión y redirige según el rol del usuario.
-
-## Configuración de Turnstile
-
-El inicio de sesión requiere un token de Cloudflare Turnstile. Configura la clave
-pública del sitio en `.env.local` en la raíz del frontend:
-
-```dotenv
-VITE_TURNSTILE_SITE_KEY="tu-clave-publica-del-sitio"
-```
-
-La clave pública se usa para renderizar `TurnstileWidget` en la pantalla de
-login. La clave secreta (`TURNSTILE_SECRET_KEY`) debe permanecer únicamente en
-el entorno de la API; nunca la agregues a variables `VITE_*`. Tras cambiar
-`.env.local`, reinicia el servidor de Vite.
-
-## Scripts
-
-En el proyecto puedes ejecutar:
 
 ```bash
 npm install
@@ -221,33 +18,115 @@ npm run build
 npm run preview
 ```
 
-### Descripción de scripts
+## Configuración
 
-- `npm run dev` → inicia el entorno de desarrollo de Vite
-- `npm run lint` → revisa el código con Oxlint
-- `npm run build` → compila la aplicación para producción
-- `npm run preview` → sirve la build localmente para revisión
+Copia `.env.example` a `.env.local` y configura la URL de la API y la clave
+pública de Turnstile:
 
-## Buenas prácticas que se están siguiendo
+```dotenv
+VITE_API_URL=http://localhost:3000/api
+VITE_TURNSTILE_SITE_KEY=
+```
 
-- separación por features para escalar la app
-- centralización de rutas
-- uso del alias `@/` para importar desde `src/`
-- separación entre lógica de negocio y UI por módulos
+Las variables `VITE_*` se incluyen en el código del navegador; no pongas
+secretos en ellas. `.env.local` está ignorado por Git y no debe compartirse ni
+versionarse. La clave secreta de Turnstile solo pertenece al backend. Reinicia
+Vite después de cambiar variables de entorno.
 
-## Recomendaciones futuras
+## Estructura
 
-Para seguir creciendo sin duplicación, conviene continuar con:
+```text
+src/
+├── api/                   # Cliente HTTP, endpoints, contratos y tokens
+├── components/            # Componentes globales (auth guard y UI)
+├── features/
+│   ├── auth/
+│   │   ├── components/    # Turnstile e inputs reutilizables
+│   │   ├── hooks/         # Flujos de login y registro
+│   │   └── pages/         # Páginas y vistas presentacionales
+│   ├── dashboard/
+│   │   ├── components/    # Sidebars propios de los dashboards
+│   │   ├── data/          # Datos mock de dashboard
+│   │   ├── hooks/         # Controles de dashboard
+│   │   └── pages/         # Dashboards de admin, cliente y worker
+│   └── home/pages/        # Landing pública
+├── hooks/                 # Auth global, verificación de correo y tema
+├── routes/                # Definición central de rutas
+└── styles/                # CSS global y estilos de Home
+```
 
-- un `AuthLayout` compartido para login/registro
-- componentes reutilizables de formularios
-- un `DashboardLayout` común para todos los dashboards
-- una estructura por módulos según negocio: `services`, `profile`, `orders`, `users`
+`packages/shared/` está reservado para contratos o utilidades TypeScript que
+sean consumidos tanto por frontend como por backend. No es actualmente un
+workspace package; el código exclusivo del frontend pertenece en `src/`.
 
-## Conclusión
+Vite y TypeScript comparten el alias `@` → `src`. Las rutas de dashboard están
+protegidas por rol (`ADMIN`, `CLIENT` y `WORKER`); usuarios sin sesión van al
+login y los usuarios con un rol diferente son enviados a un dashboard permitido.
+La API base se obtiene de `VITE_API_URL` (usa `/api` si no se define).
 
-El proyecto ya tiene una buena base de React + Vite y una estructura mejor organizada. La separación por features y rutas centralizadas es un buen punto de partida para que la app crezca sin volverse difícil de mantener.
+## Autenticación
 
-## paleta de colores
+`AuthProvider` mantiene el usuario, carga inicial y errores de sesión. El login
+y la verificación guardan el mismo par de tokens y actualizan el estado global;
+el registro dirige a `/verify-email?email=...`. Los roles `CLIENT` y `WORKER`
+combinados usan el dashboard de cliente por defecto. Un `401` en una petición
+autenticada intenta renovar la sesión; si falla, limpia los tokens y redirige
+al login.
 
-- #CDE9EC, #AAC3D2, #8CA0B6, #72819B, #515F7C
+Rutas principales:
+
+- `/` — inicio
+- `/auth/register` — registro
+- `/verify-email` — verificación y reenvío
+- `/auth/login` — inicio de sesión
+- `/dashboard/admin` — placeholder de administración
+- `/dashboard/client` — dashboard de cliente
+- `/dashboard/worker` — dashboard de worker
+
+## Tema
+
+El tema claro/oscuro se controla desde `ThemeProvider` y se persiste en
+`localStorage`. La paleta base está declarada en `src/styles/index.css`:
+`#CDE9EC`, `#AAC3D2`, `#8CA0B6`, `#72819B` y `#515F7C`. Los estilos de vistas
+deben preferir las utilidades semánticas de color configuradas para conservar
+el contraste entre temas.
+
+/_ ===== DARK THEME ===== _/
+--color-bg: #1a1930; /_ fondo general (derivado, un poco más oscuro que #252440) _/
+--color-surface: #252440; /_ tarjetas, paneles ← tu color _/
+--color-surface-2: #2d2c55; /_ hover, inputs ← tu color _/
+--color-border: #3a3970; /_ bordes sutiles _/
+--color-border-strong: #4a48a0;
+
+--color-primary: #2823bc; /_ acento principal ← tu color _/
+--color-primary-hover: #3b36e0;
+--color-primary-active: #2f2c9b; /_ ← tu color _/
+
+--color-text: #edecf7; /_ texto principal _/
+--color-text-muted: #a8a6cc; /_ texto secundario _/
+--color-text-subtle: #7b79a3;
+
+--color-success: #3dd68c;
+--color-warning: #f5b759;
+--color-danger: #f2555a;
+--color-info: #5b9dff;
+
+/_ ===== LIGHT THEME ===== _/
+--color-bg: #F7F6FC; /_ fondo general con tinte lavanda muy suave _/
+--color-surface: #FFFFFF; /_ tarjetas _/
+--color-surface-2: #EFEDFA; /_ hover, inputs _/
+--color-border: #DDD9F0;
+--color-border-strong: #B8B3E0;
+
+--color-primary: #2823BC; /_ mismo acento, funciona en claro _/
+--color-primary-hover: #302C9B; /_ ← tu color (más oscuro = hover en claro) _/
+--color-primary-active:#2F2C79; /_ ← tu color _/
+
+--color-text: #1A1930; /_ texto principal (usa tu tono oscuro) _/
+--color-text-muted: #4E4C7A;
+--color-text-subtle: #7B79A3;
+
+--color-success: #1B9E5F;
+--color-warning: #C98A1B;
+--color-danger: #D6363B;
+--color-info: #2F6FD6;

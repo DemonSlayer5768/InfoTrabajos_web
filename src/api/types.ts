@@ -1,4 +1,15 @@
 export type RegisterIntent = "CLIENT" | "WORKER" | "BOTH";
+export type Role = "CLIENT" | "WORKER" | "ADMIN";
+
+export type AuthUser = {
+  id: string;
+  name: string;
+  lastName: string;
+  email: string;
+  phone?: string | null;
+  status: string;
+  roles: Role[];
+};
 
 export type RegisterPayload = {
   name: string;
@@ -17,7 +28,7 @@ export type AuthResponse = {
     email: string;
     phone?: string | null;
     status: string;
-    roles: string[];
+    roles: Role[];
   };
   accessToken: string;
   refreshToken: string;
@@ -44,11 +55,11 @@ export type VerifyEmailResponse = {
     phone: string | null;
     status: string;
     emailVerifiedAt: string;
-    roles: string[];
+    roles: Role[];
   };
   accessToken: string;
   refreshToken: string;
-  roles: string[];
+  roles: Role[];
 };
 
 export type ResendVerificationResponse = {

@@ -1,9 +1,17 @@
+import { RequireAuth } from "@/components/RequireAuth";
+
 export default function DashboardAdmin() {
   return (
-    <div className="min-h-screen bg-bg px-0 py-0 text-text sm:px-6 sm:py-6 lg:px-10 lg:py-10">
-      <h1 className="text-2xl font-bold">
-        Bienvenido al Dashboard del Administrador
-      </h1>
-    </div>
+    <RequireAuth roles={["ADMIN"]}>
+      {() => (
+        <main className="min-h-screen bg-bg px-6 py-10 text-text">
+          <h1 className="text-2xl font-bold">Dashboard de administración</h1>
+          <p className="mt-3 text-text-muted">
+            Esta sección es un placeholder. Las herramientas de administración
+            aún no están disponibles.
+          </p>
+        </main>
+      )}
+    </RequireAuth>
   );
 }

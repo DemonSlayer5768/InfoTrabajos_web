@@ -1,4 +1,3 @@
-"use client";
 import {
   BriefcaseBusiness,
   FileText,
@@ -10,7 +9,7 @@ import {
   X,
 } from "lucide-react";
 
-export default function SidebarClient({
+export default function AdminSidebar({
   open,
   close,
 }: {

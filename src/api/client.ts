@@ -1,4 +1,7 @@
-const BASE_URL = "http://localhost:3000/api";
+import { clearAuthTokens, saveAuthTokens } from "./session";
+
+const BASE_URL = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
+let refreshRequest: Promise<string | null> | null = null;
 
 async function rawFetch(
   path: string,
@@ -22,31 +25,38 @@ export async function apiFetch<T>(
   let token = localStorage.getItem("accessToken");
   let res = await rawFetch(path, options, token);
 
-  if (res.status === 401) {
+  const isAuthRequest = path.startsWith("/auth/");
+  if (res.status === 401 && token && !isAuthRequest) {
     const refreshToken = localStorage.getItem("refreshToken");
-    if (refreshToken) {
-      const refreshRes = await fetch(`${BASE_URL}/auth/refresh`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ refreshToken }),
-      });
-
-      if (refreshRes.ok) {
-        const data = await refreshRes.json();
-        localStorage.setItem("accessToken", data.accessToken);
-        localStorage.setItem("refreshToken", data.refreshToken);
-        token = data.accessToken;
-        res = await rawFetch(path, options, token);
-      } else {
-        localStorage.removeItem("accessToken");
-        localStorage.removeItem("refreshToken");
-        window.location.href = "/auth/login";
-        throw new Error("Sesión expirada");
-      }
+    if (!refreshToken) {
+      expireSession();
     }
+
+    refreshRequest ??= refreshAccessToken(refreshToken).finally(() => {
+      refreshRequest = null;
+    });
+    try {
+      token = await refreshRequest;
+    } catch {
+      expireSession();
+    }
+    if (!token) expireSession();
+    res = await rawFetch(path, options, token);
+    if (res.status === 401) expireSession();
   }
 
-  const body = await res.json().catch(() => null);
+  const responseText = await res.text();
+  let body: { message?: string | string[] } | null = null;
+  if (responseText) {
+    try {
+      body = JSON.parse(responseText) as { message?: string | string[] };
+    } catch (cause) {
+      if (res.ok) {
+        throw new Error("La API devolvió una respuesta no válida.", { cause });
+      }
+      body = { message: responseText };
+    }
+  }
 
   if (!res.ok) {
     const message =
@@ -57,4 +67,25 @@ export async function apiFetch<T>(
   }
 
   return body as T;
+}
+
+async function refreshAccessToken(refreshToken: string): Promise<string | null> {
+  const response = await fetch(`${BASE_URL}/auth/refresh`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ refreshToken }),
+  });
+
+  if (!response.ok) return null;
+
+  const tokens: { accessToken: string; refreshToken: string } =
+    await response.json();
+  saveAuthTokens(tokens);
+  return tokens.accessToken;
+}
+
+function expireSession(): never {
+  clearAuthTokens();
+  window.location.assign("/auth/login");
+  throw new Error("Sesión expirada. Inicia sesión nuevamente.");
 }
