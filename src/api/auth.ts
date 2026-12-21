@@ -1,10 +1,30 @@
 import { apiFetch } from "./client";
-import type { RegisterPayload, AuthResponse } from "./types";
+import type {
+  AuthResponse,
+  RegisterPayload,
+  RegisterResponse,
+  ResendVerificationResponse,
+  VerifyEmailResponse,
+} from "./types";
 
 export async function registerUser(data: RegisterPayload) {
-  return apiFetch<AuthResponse>("/auth/register", {
+  return apiFetch<RegisterResponse>("/auth/register", {
     method: "POST",
     body: JSON.stringify(data),
+  });
+}
+
+export async function verifyEmail(token: string) {
+  return apiFetch<VerifyEmailResponse>("/auth/verify-email", {
+    method: "POST",
+    body: JSON.stringify({ token }),
+  });
+}
+
+export async function resendVerification(email: string) {
+  return apiFetch<ResendVerificationResponse>("/auth/resend-verification", {
+    method: "POST",
+    body: JSON.stringify({ email }),
   });
 }
 

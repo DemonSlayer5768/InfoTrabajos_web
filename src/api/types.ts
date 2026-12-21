@@ -22,3 +22,36 @@ export type AuthResponse = {
   accessToken: string;
   refreshToken: string;
 };
+
+export type RegisterResponse = {
+  success: boolean;
+  message: string;
+  user: {
+    id: string;
+    email: string;
+    status: string;
+  };
+};
+
+export type VerifyEmailResponse = {
+  success: boolean;
+  message: string;
+  user: {
+    id: string;
+    name: string;
+    lastName: string;
+    email: string;
+    phone: string | null;
+    status: string;
+    emailVerifiedAt: string;
+    roles: string[];
+  };
+  accessToken: string;
+  refreshToken: string;
+  roles: string[];
+};
+
+export type ResendVerificationResponse = {
+  success: boolean;
+  message: string;
+};

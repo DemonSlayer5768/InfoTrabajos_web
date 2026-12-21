@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:3000/api/";
+const BASE_URL = "http://localhost:3000/api";
 
 async function rawFetch(
   path: string,
@@ -40,7 +40,7 @@ export async function apiFetch<T>(
       } else {
         localStorage.removeItem("accessToken");
         localStorage.removeItem("refreshToken");
-        window.location.href = "/auth/signin";
+        window.location.href = "/auth/login";
         throw new Error("Sesión expirada");
       }
     }

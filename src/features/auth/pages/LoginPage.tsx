@@ -131,7 +131,7 @@ export function LoginForm() {
       <label className="flex items-center gap-2 text-xs text-text-muted">
         <input
           type="checkbox"
-          className="size-4 rounded border-border accent-primary"
+          className="cursor-pointer size-4 rounded border-border accent-primary"
         />{" "}
         Mantener mi sesión iniciada
       </label>

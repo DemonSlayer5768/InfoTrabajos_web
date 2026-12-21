@@ -18,7 +18,7 @@ La app está pensada para manejar:
 
 - landing page pública con información del producto
 - registro e inicio de sesión
-- navegación por roles (cliente, empleado, administrador)
+- verificación de correo y navegación por roles (cliente, worker, administrador)
 - dashboards específicos por tipo de usuario
 - futuras funcionalidades de servicios, cotizaciones y perfiles
 
@@ -31,15 +31,16 @@ infotrabajos-web/
 │   ├── App.tsx                 # Componente raíz y montaje del router
 │   ├── main.tsx                # Punto de entrada de React
 │   ├── assets/                 # Imágenes, iconos y recursos estáticos
+│   ├── api/                    # Cliente HTTP, endpoints y tipos de API
 │   ├── components/
 │   │   ├── layout/             # Layouts reutilizables del sistema
 │   │   └── ui/                 # Componentes UI reutilizables (botones, inputs, etc.)
 │   ├── hooks/
-│   │   └── useTheme.ts         # Estado y persistencia del tema visual
+│   │   ├── useTheme.ts         # Estado y persistencia del tema visual
+│   │   └── useVerifyEmail.ts   # Lógica del flujo de verificación de correo
 │   ├── features/
 │   │   ├── auth/
-│   │   │   ├── components/     # Componentes específicos de autenticación
-│   │   │   └── pages/          # RegisterPage.tsx, SignInPage.tsx
+│   │   │   └── pages/          # LoginPage, RegisterPage y VerifyEmail
 │   │   ├── dashboard/
 │   │   │   └── pages/          # Dashboards por rol
 │   │   └── home/
@@ -80,8 +81,9 @@ Es la capa principal de la arquitectura actual por funcionalidades.
 
 Contiene todo lo relacionado con la autenticación:
 
-- `pages/` → pantallas de inicio de sesión y registro
-- `components/` → componentes visuales reutilizables del flujo de auth
+- `pages/LoginPage.tsx` y `pages/RegisterPage.tsx` → inicio de sesión y registro
+- `pages/VerifyEmailPage.tsx` → conecta el hook de verificación con la vista
+- `pages/VerifyEmailView.tsx` → presentación del flujo de verificación
 
 #### src/features/home
 
@@ -99,9 +101,22 @@ Contiene los dashboards por tipo de usuario:
 
 - administrador
 - cliente
-- empleado
+- worker
 
 Cada dashboard sirve como punto de inicio para modularizar contenido futuro por rol.
+
+### src/api
+
+Contiene el cliente HTTP (`client.ts`), las funciones de autenticación (`auth.ts`)
+y los tipos de datos intercambiados con el backend (`types.ts`). El cliente API
+usa actualmente `http://localhost:3000/api` como URL base.
+
+### src/hooks
+
+Contiene hooks reutilizables de la aplicación:
+
+- `useTheme.ts` → estado y persistencia del tema visual
+- `useVerifyEmail.ts` → parámetros de la URL, verificación del correo y reenvío
 
 ### src/routes
 
@@ -166,11 +181,17 @@ Lugar para imágenes, logos o recursos gráficos que se reutilicen por la aplica
 Actualmente la app define estas rutas principales:
 
 - `/` → Home
-- `/auth/signin` → Inicio de sesión
+- `/auth/login` → Inicio de sesión
 - `/auth/register` → Registro
+- `/verify-email` → Verificación de correo
 - `/dashboard/admin` → Dashboard del administrador
 - `/dashboard/client` → Dashboard del cliente
-- `/dashboard/employee` → Dashboard del empleado
+- `/dashboard/worker` → Dashboard del worker
+
+El registro abre `/verify-email?email=...` para mostrar el correo y permitir
+reenviar la verificación. El enlace enviado por el backend debe regresar a
+`/verify-email?token=...`; al confirmar el token, la aplicación guarda los
+tokens de sesión y redirige según el rol del usuario.
 
 ## Scripts
 
@@ -179,6 +200,7 @@ En el proyecto puedes ejecutar:
 ```bash
 npm install
 npm run dev
+npm run lint
 npm run build
 npm run preview
 ```
@@ -186,6 +208,7 @@ npm run preview
 ### Descripción de scripts
 
 - `npm run dev` → inicia el entorno de desarrollo de Vite
+- `npm run lint` → revisa el código con Oxlint
 - `npm run build` → compila la aplicación para producción
 - `npm run preview` → sirve la build localmente para revisión
 
@@ -193,7 +216,7 @@ npm run preview
 
 - separación por features para escalar la app
 - centralización de rutas
-- uso de alias de importación (`@/`, `@pages/` en configuración)
+- uso del alias `@/` para importar desde `src/`
 - separación entre lógica de negocio y UI por módulos
 
 ## Recomendaciones futuras

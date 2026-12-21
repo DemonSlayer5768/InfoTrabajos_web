@@ -32,7 +32,6 @@ export default function Register() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [intent, setIntent] = useState<"CLIENT" | "WORKER" | "BOTH">("CLIENT");
 
@@ -40,7 +39,6 @@ export default function Register() {
     event.preventDefault();
     setLoading(true);
     setError("");
-    setSuccess("");
 
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -56,27 +54,10 @@ export default function Register() {
 
     try {
       const result = await registerUser(data);
-      const roles = result.user.roles;
-      const isWorker = roles.includes("WORKER");
-      const isClient = roles.includes("CLIENT");
-
       form.reset();
-      // console.log("Respuesta:", result);
-
-      // guardar el token:
-      localStorage.setItem("accessToken", result.accessToken);
-      localStorage.setItem("refreshToken", result.refreshToken);
-
-      setSuccess("Cuenta creada correctamente");
-
-      if (isWorker && !isClient) {
-        navigate("/dashboard/worker");
-      } else if (isClient && !isWorker) {
-        navigate("/dashboard/client");
-      } else {
-        // BOTH: elige uno por defecto, o muestra un selector de modo
-        navigate("/dashboard/client"); // o "/dashboard/client" de manera predeterminada
-      }
+      navigate(`/verify-email?email=${encodeURIComponent(result.user.email)}`, {
+        replace: true,
+      });
     } catch (err) {
       setError(
         err instanceof Error
@@ -345,7 +326,7 @@ export default function Register() {
                 <input
                   type="checkbox"
                   required
-                  className="mt-0.5 size-4 rounded border-border accent-primary"
+                  className="mt-0.5 size-4 rounded border-border accent-primary cursor-pointer"
                 />{" "}
                 Acepto los términos de uso y la política de privacidad.
               </label>
@@ -356,17 +337,11 @@ export default function Register() {
                   {error}
                 </div>
               )}
-              {success && (
-                <div className="rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm text-success">
-                  {success}
-                </div>
-              )}
-
               {/* Botón */}
               <button
                 type="submit"
                 disabled={loading}
-                className="group flex h-13 w-full items-center justify-center gap-3 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover focus:outline-none focus:ring-4 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-70"
+                className="cursor-pointer group flex h-13 w-full items-center justify-center gap-3 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover focus:outline-none focus:ring-4 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {loading ? "Creando cuenta..." : "Crear mi cuenta"}
                 {!loading && (
@@ -380,7 +355,7 @@ export default function Register() {
               <p className="text-center text-xs text-text-muted">
                 ¿Ya tienes una cuenta?{" "}
                 <Link
-                  to="/auth/signin"
+                  to="/auth/login"
                   className="font-bold text-primary underline-offset-4 hover:underline"
                 >
                   Inicia sesión
