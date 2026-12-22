@@ -9,7 +9,7 @@ import {
   X,
 } from "lucide-react";
 
-export default function WorkerSidebar({
+export default function DashboardSidebar({
   open,
   close,
 }: {

@@ -1,14 +1,14 @@
 # InfoTrabajos Web
 
-Frontend de InfoTrabajos construido con React, TypeScript y Vite. La aplicación
-incluye landing pública, registro, inicio de sesión, verificación de correo y
+Frontend de InfoTrabajos construido con React, TypeScript y Vite. Incluye la
+landing pública, registro, inicio de sesión, verificación de correo y
 dashboards protegidos por rol.
 
 ## Stack y comandos
 
-- React 19, React Router y TypeScript
-- Vite 8 y Tailwind CSS 4
-- Lucide React
+- React 19 y React Router
+- TypeScript y Vite 8
+- Tailwind CSS 4 y Lucide React
 
 ```bash
 npm install
@@ -18,20 +18,47 @@ npm run build
 npm run preview
 ```
 
-## Configuración
+## Conexión con la API
 
-Copia `.env.example` a `.env.local` y configura la URL de la API y la clave
-pública de Turnstile:
+El backend está en el proyecto vecino `../infotrabajos-api`. Su servidor NestJS
+usa el prefijo `/api`, escucha por defecto en el puerto `3000` y actualmente
+permite solicitudes CORS desde `http://localhost:5173`.
+
+Inicia el backend en una terminal:
+
+```powershell
+cd ..\infotrabajos-api
+npm install
+npm run start:dev
+```
+
+El backend requiere su propio `.env` y configuración de servicios. No copies
+sus secretos al frontend ni los publiques.
+
+En otra terminal, desde la raíz de este proyecto, inicia Vite en el puerto
+permitido por CORS:
+
+```powershell
+npm run dev -- --port 5173 --strictPort
+```
+
+Configura la URL del API en `.env.local`:
 
 ```dotenv
 VITE_API_URL=http://localhost:3000/api
-VITE_TURNSTILE_SITE_KEY=
+VITE_TURNSTILE_SITE_KEY=tu_clave_publica
 ```
 
-Las variables `VITE_*` se incluyen en el código del navegador; no pongas
-secretos en ellas. `.env.local` está ignorado por Git y no debe compartirse ni
-versionarse. La clave secreta de Turnstile solo pertenece al backend. Reinicia
-Vite después de cambiar variables de entorno.
+Si `.env.local` ya existe, agrega o actualiza `VITE_API_URL` sin reemplazar las
+otras variables que tenga. `.env.local` está ignorado por Git; no lo compartas
+ni lo versionees. Para empezar desde cero, usa `.env.example` como referencia.
+La clave `VITE_TURNSTILE_SITE_KEY` es pública; la clave secreta de Turnstile
+debe permanecer únicamente en el backend. Reinicia Vite tras cambiar variables.
+
+`VITE_API_URL` debe apuntar al origen y prefijo del backend. Si no se define,
+el cliente usa `/api`, que apunta al mismo origen del frontend. Este proyecto
+no configura un proxy de Vite, así que ese fallback no conecta por sí solo con
+el backend local en el puerto `3000`.
 
 ## Estructura
 
@@ -42,11 +69,14 @@ src/
 ├── features/
 │   ├── auth/
 │   │   ├── components/    # Turnstile e inputs reutilizables
-│   │   ├── hooks/         # Flujos de login y registro
+│   │   ├── hooks/         # Lógica de login y registro
 │   │   └── pages/         # Páginas y vistas presentacionales
 │   ├── dashboard/
-│   │   ├── components/    # Sidebars propios de los dashboards
-│   │   ├── data/          # Datos mock de dashboard
+│   │   ├── components/
+│   │   │   ├── layout/    # Layout, encabezado y sidebar compartidos
+│   │   │   ├── headers/   # Encabezados específicos por rol
+│   │   │   └── sidebars/  # Sidebars específicos por rol
+│   │   ├── data/          # Datos mock
 │   │   ├── hooks/         # Controles de dashboard
 │   │   └── pages/         # Dashboards de admin, cliente y worker
 │   └── home/pages/        # Landing pública
@@ -59,21 +89,19 @@ src/
 sean consumidos tanto por frontend como por backend. No es actualmente un
 workspace package; el código exclusivo del frontend pertenece en `src/`.
 
-Vite y TypeScript comparten el alias `@` → `src`. Las rutas de dashboard están
-protegidas por rol (`ADMIN`, `CLIENT` y `WORKER`); usuarios sin sesión van al
-login y los usuarios con un rol diferente son enviados a un dashboard permitido.
-La API base se obtiene de `VITE_API_URL` (usa `/api` si no se define).
+Vite y TypeScript comparten el alias `@` → `src`.
 
-## Autenticación
+## Autenticación y rutas
 
-`AuthProvider` mantiene el usuario, carga inicial y errores de sesión. El login
-y la verificación guardan el mismo par de tokens y actualizan el estado global;
-el registro dirige a `/verify-email?email=...`. Los roles `CLIENT` y `WORKER`
-combinados usan el dashboard de cliente por defecto. Un `401` en una petición
-autenticada intenta renovar la sesión; si falla, limpia los tokens y redirige
-al login.
+`AuthProvider` mantiene el usuario, el estado de carga y los errores de sesión.
+Login y verificación guardan el mismo par de tokens y actualizan el estado
+global. El registro envía al usuario a `/verify-email?email=...`; la sesión se
+establece después de verificar el correo.
 
-Rutas principales:
+El cliente HTTP intenta renovar el token ante un `401` de una petición
+autenticada. Si la renovación falla, limpia los tokens y redirige al login.
+Los usuarios `CLIENT` y `WORKER` combinados llegan al dashboard de cliente por
+defecto. Las rutas de dashboard comprueban autenticación y rol:
 
 - `/` — inicio
 - `/auth/register` — registro
@@ -87,46 +115,6 @@ Rutas principales:
 
 El tema claro/oscuro se controla desde `ThemeProvider` y se persiste en
 `localStorage`. La paleta base está declarada en `src/styles/index.css`:
-`#CDE9EC`, `#AAC3D2`, `#8CA0B6`, `#72819B` y `#515F7C`. Los estilos de vistas
-deben preferir las utilidades semánticas de color configuradas para conservar
-el contraste entre temas.
-
-/_ ===== DARK THEME ===== _/
---color-bg: #1a1930; /_ fondo general (derivado, un poco más oscuro que #252440) _/
---color-surface: #252440; /_ tarjetas, paneles ← tu color _/
---color-surface-2: #2d2c55; /_ hover, inputs ← tu color _/
---color-border: #3a3970; /_ bordes sutiles _/
---color-border-strong: #4a48a0;
-
---color-primary: #2823bc; /_ acento principal ← tu color _/
---color-primary-hover: #3b36e0;
---color-primary-active: #2f2c9b; /_ ← tu color _/
-
---color-text: #edecf7; /_ texto principal _/
---color-text-muted: #a8a6cc; /_ texto secundario _/
---color-text-subtle: #7b79a3;
-
---color-success: #3dd68c;
---color-warning: #f5b759;
---color-danger: #f2555a;
---color-info: #5b9dff;
-
-/_ ===== LIGHT THEME ===== _/
---color-bg: #F7F6FC; /_ fondo general con tinte lavanda muy suave _/
---color-surface: #FFFFFF; /_ tarjetas _/
---color-surface-2: #EFEDFA; /_ hover, inputs _/
---color-border: #DDD9F0;
---color-border-strong: #B8B3E0;
-
---color-primary: #2823BC; /_ mismo acento, funciona en claro _/
---color-primary-hover: #302C9B; /_ ← tu color (más oscuro = hover en claro) _/
---color-primary-active:#2F2C79; /_ ← tu color _/
-
---color-text: #1A1930; /_ texto principal (usa tu tono oscuro) _/
---color-text-muted: #4E4C7A;
---color-text-subtle: #7B79A3;
-
---color-success: #1B9E5F;
---color-warning: #C98A1B;
---color-danger: #D6363B;
---color-info: #2F6FD6;
+`#CDE9EC`, `#AAC3D2`, `#8CA0B6`, `#72819B` y `#515F7C`. Para conservar el
+contraste entre temas, las vistas deben preferir las utilidades semánticas,
+como `bg-bg`, `bg-surface`, `text-text` y `text-primary`.

@@ -14,21 +14,7 @@ import {
 
 import type { RegisterIntent } from "@/api/types";
 import { InputWithIcon } from "@/features/auth/components/InputWithIcon";
-
-function Logo() {
-  return (
-    <Link
-      to="/"
-      className="flex items-center gap-2"
-      aria-label="InfoTrabajos, inicio"
-    >
-      <span className="relative flex size-10 rotate-[-7deg] items-center justify-center rounded-xl bg-warning shadow-md shadow-border" />
-      <span className="text-xl font-black tracking-tight text-text">
-        Info<span className="text-warning">Trabajos</span>
-      </span>
-    </Link>
-  );
-}
+import { LogoInfoTrabajos } from "@/components/ui/LogoInfoTrabajos";
 
 type RegisterViewProps = {
   loading: boolean;
@@ -54,7 +40,7 @@ export default function RegisterView({
         <section className="relative hidden min-h-162.5 overflow-hidden bg-surface-2 lg:flex lg:w-[50%] lg:flex-col lg:justify-between lg:p-10">
           <div className="auth-grid absolute inset-0 opacity-50" />
           <div className="relative z-10">
-            <Logo />
+            <LogoInfoTrabajos />
           </div>
           <div className="relative z-10 max-w-lg pb-4">
             <div className="mb-5 inline-flex rounded-full border border-warning bg-warning/10 px-4 py-2 text-xs font-bold text-text">
@@ -97,7 +83,7 @@ export default function RegisterView({
         {/* Formulario */}
         <section className="flex w-full flex-col justify-center bg-surface px-6 py-10 sm:px-12 lg:w-[50%] lg:px-20 xl:px-24">
           <div className="mb-12 lg:hidden">
-            <Logo />
+            <LogoInfoTrabajos />
           </div>
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-primary">
@@ -288,5 +274,3 @@ export default function RegisterView({
     </main>
   );
 }
-
-export { Logo };

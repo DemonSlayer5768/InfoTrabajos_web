@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { LogoInfoTrabajos } from "@/components/ui/LogoInfoTrabajos";
 
 const categories = [
   { name: "Plomería", icon: Wrench },
@@ -40,8 +41,6 @@ const stats = [
   { value: "4.8/5", label: "calificación promedio", icon: Star },
 ];
 
-const svgLogo = "/logo.svg"; // Ruta al archivo SVG del logo
-
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [service, setService] = useState("");
@@ -51,24 +50,9 @@ export default function Home() {
     <main className="min-h-screen overflow-hidden bg-bg text-text">
       <header className="relative z-20 border-b border-border/70 bg-bg/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <a
-            href="#inicio"
-            className="flex items-center gap-2"
-            aria-label="InfoTrabajos, inicio"
-          >
-            <span className="brand-mark">
-              <img
-                src={svgLogo}
-                alt="Logo de InfoTrabajos"
-                className="h-8 w-8"
-              />
-            </span>
-            <span className="text-xl font-bold tracking-tight text-primary sm:text-2xl">
-              Info<span className="text-warning">Trabajos</span>
-            </span>
-          </a>
+          <LogoInfoTrabajos />
           <nav
-            className="hidden items-center gap-8 text-sm font-semibold text-text-muted lg:flex"
+            className="hidden items-center gap-8 text-sm font-semibold text-text-muted xl:flex"
             aria-label="Navegación principal"
           >
             <a className="nav-link active" href="#inicio">
@@ -92,8 +76,7 @@ export default function Home() {
 
             <ThemeToggle />
           </nav>
-          <nav className="hidden items-center gap-4 lg:flex"></nav>
-          <div className="hidden items-center gap-4 lg:flex">
+          <div className="hidden items-center gap-4 xl:flex">
             <Link to="/auth/login">
               <button className="cursor-pointer text-sm font-bold text-text transition-colors hover:text-primary-hover">
                 Iniciar sesión
@@ -106,7 +89,7 @@ export default function Home() {
             </Link>
           </div>
           <button
-            className="rounded-lg p-2 text-primary lg:hidden"
+            className="rounded-lg p-2 text-primary xl:hidden"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
           >
@@ -114,12 +97,71 @@ export default function Home() {
           </button>
         </div>
         {menuOpen && (
-          <nav className="flex flex-col gap-4 border-t border-border bg-bg px-5 py-5 lg:hidden">
-            <a href="#como-funciona">Cómo funciona</a>
-            <a href="#categorias">Buscar servicios</a>
-            <a href="#profesionales">Para profesionales</a>
-            <a href="#contacto">Contacto</a>
-            <ThemeToggle />
+          <nav
+            aria-label="Menú móvil"
+            className="absolute right-0 top-full z-30 flex w-64 max-w-[calc(100vw-2.5rem)] flex-col gap-5 border-t border-border/50 bg-bg/95 px-5 py-6 shadow-2xl shadow-black/10 backdrop-blur-xl xl:hidden"
+          >
+            {/* Tema */}
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+                Apariencia
+              </span>
+              <ThemeToggle />
+            </div>
+
+            {/* Navegación */}
+            <div className="flex flex-col gap-1">
+              <a
+                href="#como-funciona"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-3 py-3 text-sm font-medium text-text transition-colors hover:bg-surface-2 hover:text-primary"
+              >
+                Cómo funciona
+              </a>
+
+              <a
+                href="#categorias"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-3 py-3 text-sm font-medium text-text transition-colors hover:bg-surface-2 hover:text-primary"
+              >
+                Buscar servicios
+              </a>
+
+              <a
+                href="#profesionales"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-3 py-3 text-sm font-medium text-text transition-colors hover:bg-surface-2 hover:text-primary"
+              >
+                Para profesionales
+              </a>
+
+              <a
+                href="#contacto"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-3 py-3 text-sm font-medium text-text transition-colors hover:bg-surface-2 hover:text-primary"
+              >
+                Contacto
+              </a>
+            </div>
+
+            {/* Autenticación */}
+            <div className="flex flex-col gap-2 border-t border-border/60 pt-4">
+              <Link
+                to="/auth/login"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-4 py-3 text-center text-sm font-semibold text-text transition-colors hover:bg-surface-2"
+              >
+                Iniciar sesión
+              </Link>
+
+              <Link
+                to="/auth/register"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg bg-primary px-5 py-3 text-center text-sm font-bold text-primary-foreground transition-all hover:bg-primary-hover active:scale-[0.98]"
+              >
+                Crear una cuenta
+              </Link>
+            </div>
           </nav>
         )}
       </header>
@@ -255,7 +297,7 @@ export default function Home() {
 
       <section
         id="categorias"
-        className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28"
+        className="mx-auto max-w-7xl px-5 pb-20 pt-32 lg:px-8 lg:py-28"
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>

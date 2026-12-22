@@ -15,6 +15,7 @@ import {
 import { Link } from "react-router-dom";
 import { TurnstileWidget } from "@/features/auth/components/TurnstileWidget";
 import { InputWithIcon } from "@/features/auth/components/InputWithIcon";
+import { LogoInfoTrabajos } from "@/components/ui/LogoInfoTrabajos";
 
 type LoginViewProps = {
   loading: boolean;
@@ -37,11 +38,7 @@ function LoginForm({
 }: LoginViewProps) {
   const [showPassword, setShowPassword] = useState(false);
   return (
-    <form
-      onSubmit={onSubmit}
-      className="mt-7 space-y-4"
-      aria-busy={loading}
-    >
+    <form onSubmit={onSubmit} className="mt-7 space-y-4" aria-busy={loading}>
       <InputWithIcon
         id="email"
         name="email"
@@ -65,28 +62,30 @@ function LoginForm({
           </button>
         </div>
         <InputWithIcon
-            id="password"
-            name="password"
-            type={showPassword ? "text" : "password"}
-            autoComplete="current-password"
-            required
-            placeholder="••••••••"
-            icon={LockKeyhole}
-            className="pr-12"
-            trailing={<button
-            type="button"
-            aria-label={
-              showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
-            }
-            onClick={() => setShowPassword((visible) => !visible)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-text-subtle hover:text-text"
-          >
-            {showPassword ? (
-              <EyeOff aria-hidden="true" className="size-5" />
-            ) : (
-              <Eye aria-hidden="true" className="size-5" />
-            )}
-          </button>}
+          id="password"
+          name="password"
+          type={showPassword ? "text" : "password"}
+          autoComplete="current-password"
+          required
+          placeholder="••••••••"
+          icon={LockKeyhole}
+          className="pr-12"
+          trailing={
+            <button
+              type="button"
+              aria-label={
+                showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+              }
+              onClick={() => setShowPassword((visible) => !visible)}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-text-subtle hover:text-text"
+            >
+              {showPassword ? (
+                <EyeOff aria-hidden="true" className="size-5" />
+              ) : (
+                <Eye aria-hidden="true" className="size-5" />
+              )}
+            </button>
+          }
         />
       </div>
       <label className="flex items-center gap-2 text-xs text-text-muted">
@@ -143,25 +142,12 @@ function LoginForm({
   );
 }
 
-function Logo() {
-  return (
-    <div className="flex items-center gap-2">
-      <span className="relative flex size-10 rotate-[-7deg] items-center justify-center rounded-xl bg-warning shadow-md shadow-border">
-        <span className="sr-only">InfoTrabajos</span>
-      </span>
-      <span className="text-xl font-black tracking-tight text-text">
-        Info<span className="text-warning">Trabajos</span>
-      </span>
-    </div>
-  );
-}
-
 export function LoginVisualPanel() {
   return (
     <section className="relative hidden min-h-162.5 overflow-hidden bg-surface-2 lg:flex lg:w-[50%] lg:flex-col lg:justify-between lg:p-10">
       <div className="auth-grid absolute inset-0 opacity-50" />
       <div className="relative z-10">
-        <Logo />
+        <LogoInfoTrabajos />
       </div>
       <div className="relative z-10 max-w-lg pb-4">
         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-warning bg-warning/10 px-4 py-2 text-xs font-bold text-text">
@@ -209,7 +195,7 @@ export function LoginCard(props: LoginViewProps) {
   return (
     <section className="flex w-full max-w-xl flex-col justify-center bg-surface px-6 py-10 sm:px-12 lg:w-[50%] lg:px-20 xl:px-24">
       <div className="mb-12 lg:hidden">
-        <Logo />
+        <LogoInfoTrabajos />
       </div>
       <div>
         <p className="text-sm font-bold uppercase tracking-[0.16em] text-primary">
