@@ -4,5 +4,5 @@ export default function ClientSidebar(props: {
   open: boolean;
   close: () => void;
 }) {
-  return <DashboardSidebar {...props} />;
+  return <DashboardSidebar {...props} role="client" />;
 }

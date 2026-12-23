@@ -4,5 +4,5 @@ export default function WorkerSidebar(props: {
   open: boolean;
   close: () => void;
 }) {
-  return <DashboardSidebar {...props} />;
+  return <DashboardSidebar {...props} role="worker" />;
 }

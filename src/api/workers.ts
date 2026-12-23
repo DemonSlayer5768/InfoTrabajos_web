@@ -6,7 +6,13 @@ export type WorkerProfile = {
   description: string | null;
   experienceYears: number;
   occupation: string | null;
-  availability: "AVAILABLE" | "BUSY" | "UNAVAILABLE";
+  specialty: string | null;
+  baseRate: number | null;
+  baseRateUnit: string | null;
+  coverageCity: string | null;
+  coverageRadiusKm: number | null;
+  coverageNotes: string | null;
+  availability: "AVAILABLE" | "BUSY" | "UNAVAILABLE" | null;
   averageRating: number;
   totalReviews: number;
   verified: boolean;
@@ -16,6 +22,12 @@ export type UpsertWorkerProfilePayload = {
   description?: string;
   experienceYears?: number;
   occupation?: string;
+  specialty?: string;
+  baseRate?: number;
+  baseRateUnit?: string;
+  coverageCity?: string;
+  coverageRadiusKm?: number;
+  coverageNotes?: string;
   availability?: "AVAILABLE" | "BUSY" | "UNAVAILABLE";
 };
 

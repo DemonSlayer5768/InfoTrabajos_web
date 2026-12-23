@@ -10,6 +10,7 @@ import {
 
 import type { Me } from "@/hooks/useAuth";
 import { useProfileMenu } from "@/features/dashboard/hooks/useProfileMenu";
+import { useNavigate } from "react-router-dom";
 
 export type DashboardHeaderProps = {
   user: Me;
@@ -36,6 +37,7 @@ export default function DashboardHeader({
   onLogout,
 }: DashboardHeaderProps) {
   const { isProfileOpen, setIsProfileOpen, profileRef } = useProfileMenu();
+  const navigate = useNavigate();
 
   return (
     <header className="flex h-19 items-center justify-between border-b border-border bg-surface px-5 sm:px-8 lg:px-10">
@@ -122,27 +124,18 @@ export default function DashboardHeader({
               </div>
 
               {/* Opciones */}
-              <div className="py-1">
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => setIsProfileOpen(false)}
-                  className="cursor-pointer flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-text-muted transition-colors hover:bg-surface-2 hover:text-text"
-                >
-                  <UserRound size={17} />
-                  Mi perfil
-                </button>
-
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => setIsProfileOpen(false)}
-                  className="cursor-pointer flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-text-muted transition-colors hover:bg-surface-2 hover:text-text"
-                >
-                  <Settings size={17} />
-                  Configuración
-                </button>
-              </div>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setIsProfileOpen(false);
+                  navigate("/dashboard/Profile");
+                }}
+                className="cursor-pointer flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-text-muted transition-colors hover:bg-surface-2 hover:text-text"
+              >
+                <Settings size={17} />
+                Configuración
+              </button>
 
               <div className="border-t border-border pt-1">
                 <button

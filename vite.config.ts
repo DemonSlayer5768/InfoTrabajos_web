@@ -9,6 +9,7 @@ export default defineConfig({
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
       "@styles": path.resolve(import.meta.dirname, "./src/styles"),
+      "@features": path.resolve(import.meta.dirname, "./src/features"),
     },
   },
 });

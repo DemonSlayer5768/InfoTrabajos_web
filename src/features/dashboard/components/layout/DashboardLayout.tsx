@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Role } from "@/api/types";
 import type { Me } from "@/hooks/useAuth";
 import AdminHeader from "@/features/dashboard/components/headers/AdminHeader";
 import ClientHeader from "@/features/dashboard/components/headers/ClientHeader";
@@ -7,8 +8,9 @@ import AdminSidebar from "@/features/dashboard/components/sidebars/AdminSidebar"
 import ClientSidebar from "@/features/dashboard/components/sidebars/ClientSidebar";
 import WorkerSidebar from "@/features/dashboard/components/sidebars/WorkerSidebar";
 import { useDashboardControls } from "@/features/dashboard/hooks/useDashboardControls";
+import { useNavigate } from "react-router-dom";
 
-export type DashboardRole = "admin" | "client" | "worker";
+export type DashboardRole = Lowercase<Role>;
 
 export default function DashboardLayout({
   role,
@@ -19,14 +21,8 @@ export default function DashboardLayout({
   user: Me;
   children: ReactNode;
 }) {
-  const {
-    menuOpen,
-    setMenuOpen,
-    query,
-    setQuery,
-    logoutError,
-    handleLogout,
-  } = useDashboardControls();
+  const { menuOpen, setMenuOpen, query, setQuery, logoutError, handleLogout } =
+    useDashboardControls();
   const headerProps = {
     user,
     query,

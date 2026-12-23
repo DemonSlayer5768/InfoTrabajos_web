@@ -1,13 +1,8 @@
 import { createContext, useContext } from "react";
 import type { Dispatch, SetStateAction } from "react";
-import type { AuthUser } from "@/api/types";
+import type { AuthUser, Me } from "@/api/types";
 
-export type Me = AuthUser & {
-  profileImage?: string | null;
-  hasWorkerProfile?: boolean;
-  hasClientProfile?: boolean;
-  createdAt?: string;
-};
+export type { Me } from "@/api/types";
 
 export type AuthSession = {
   user: AuthUser;

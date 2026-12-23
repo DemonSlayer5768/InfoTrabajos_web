@@ -5,6 +5,7 @@ import VerifyEmailPage from "@/features/auth/pages/VerifyEmailPage";
 import AdminDashboardPage from "@/features/dashboard/pages/AdminPage";
 import ClientDashboardPage from "@/features/dashboard/pages/ClientPage";
 import WorkerDashboardPage from "@/features/dashboard/pages/WorkerPage";
+import { ProfilePage } from "@/features/dashboard/pages/ProfilePage";
 
 export const routes = [
   { path: "/", element: <HomePage /> },
@@ -14,4 +15,5 @@ export const routes = [
   { path: "/dashboard/admin", element: <AdminDashboardPage /> },
   { path: "/dashboard/client", element: <ClientDashboardPage /> },
   { path: "/dashboard/worker", element: <WorkerDashboardPage /> },
+  { path: "/dashboard/profile", element: <ProfilePage /> },
 ];
