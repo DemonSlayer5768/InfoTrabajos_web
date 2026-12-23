@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, Home, Plus, Trash2 } from "lucide-react";
 import type { FormEvent } from "react";
+import { Dialog } from "@/components/ui/Dialog";
 import type { ClientAddressesController } from "@/features/dashboard/hooks/profiles/useClientAddresses";
 import type { CreateAddressPayload } from "@/api/users";
 
@@ -26,12 +27,13 @@ export function Addresses({
   const [adding, setAdding] = useState(false);
   const [form, setForm] = useState(emptyAddress);
   const [saving, setSaving] = useState(false);
+  const [savedMessage, setSavedMessage] = useState<string | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSaving(true);
     try {
-      await addAddress({
+      const saved = await addAddress({
         ...form,
         alias: form.alias?.trim() || null,
         street: form.street.trim(),
@@ -43,8 +45,11 @@ export function Addresses({
         postalCode: form.postalCode?.trim() || null,
         country: form.country?.trim() || "México",
       });
-      setForm(emptyAddress);
-      setAdding(false);
+      if (saved) {
+        setForm(emptyAddress);
+        setAdding(false);
+        setSavedMessage("La dirección se guardó correctamente.");
+      }
     } finally {
       setSaving(false);
     }
@@ -211,6 +216,12 @@ export function Addresses({
           {error}
         </p>
       )}
+      <Dialog
+        open={savedMessage !== null}
+        title="Dirección guardada"
+        message={savedMessage ?? ""}
+        onClose={() => setSavedMessage(null)}
+      />
     </section>
   );
 }

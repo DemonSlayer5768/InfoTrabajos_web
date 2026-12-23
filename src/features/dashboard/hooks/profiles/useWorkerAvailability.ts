@@ -146,12 +146,14 @@ export function useWorkerAvailability() {
       };
       setProfile(nextProfile);
       setSavedProfile(nextProfile);
+      return true;
     } catch (cause) {
       setError(
         cause instanceof Error
           ? cause.message
           : "No se pudo guardar tu perfil profesional.",
       );
+      return false;
     } finally {
       setSaving(false);
     }

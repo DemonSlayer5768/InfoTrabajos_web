@@ -1,3 +1,5 @@
+import type { InputHTMLAttributes } from "react";
+
 export function Field({
   label,
   value,
@@ -7,6 +9,8 @@ export function Field({
   required,
   wide = false,
   hint,
+  error,
+  inputMode,
   disabled = false,
 }: {
   label: string;
@@ -17,6 +21,8 @@ export function Field({
   required?: boolean;
   wide?: boolean;
   hint?: string;
+  error?: string;
+  inputMode?: InputHTMLAttributes<HTMLInputElement>["inputMode"];
   disabled?: boolean;
 }) {
   return (
@@ -33,8 +39,16 @@ export function Field({
         disabled={disabled}
         placeholder={placeholder}
         required={required}
+        inputMode={inputMode}
+        aria-invalid={Boolean(error)}
       />
-      {hint && <span className="field-hint">{hint}</span>}
+      {error ? (
+        <span className="field-hint field-error" role="alert">
+          {error}
+        </span>
+      ) : (
+        hint && <span className="field-hint">{hint}</span>
+      )}
     </label>
   );
 }

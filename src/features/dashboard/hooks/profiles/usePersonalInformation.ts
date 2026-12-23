@@ -77,7 +77,7 @@ export function usePersonalInformation() {
   }
 
   async function save() {
-    if (!dirty) return;
+    if (!dirty) return false;
     setSaving(true);
     setError(null);
     try {
@@ -103,12 +103,14 @@ export function usePersonalInformation() {
       setProfile(updatedProfile);
       setSavedProfile(updatedProfile);
       setSaved(true);
+      return true;
     } catch (cause) {
       setError(
         cause instanceof Error
           ? cause.message
           : "No se pudieron guardar los cambios.",
       );
+      return false;
     } finally {
       setSaving(false);
     }

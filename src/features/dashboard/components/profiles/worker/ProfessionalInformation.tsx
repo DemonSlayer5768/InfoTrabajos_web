@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { BriefcaseBusiness, Clock3, ImagePlus } from "lucide-react";
 import { Field } from "@/components/ui/Field";
+import { Dialog } from "@/components/ui/Dialog";
 import type { WorkerAvailabilityController } from "@/features/dashboard/hooks/profiles/useWorkerAvailability";
 
 export function ProfessionalInformation({
@@ -14,7 +16,14 @@ export function ProfessionalInformation({
   dirty,
   save,
 }: WorkerAvailabilityController) {
+  const [savedMessage, setSavedMessage] = useState<string | null>(null);
   const disabled = loading || saving;
+
+  async function handleSave() {
+    if (await save()) {
+      setSavedMessage("Se guardó tu información profesional.");
+    }
+  }
 
   return (
     <section className="content-section">
@@ -132,7 +141,7 @@ export function ProfessionalInformation({
           <button
             className="button-primary"
             type="button"
-            onClick={save}
+            onClick={handleSave}
             disabled={!dirty || disabled}
           >
             {saving ? "Guardando..." : "Guardar perfil"}
@@ -165,6 +174,12 @@ export function ProfessionalInformation({
           </div>
         )}
       </div>
+      <Dialog
+        open={savedMessage !== null}
+        title="Perfil profesional actualizado"
+        message={savedMessage ?? ""}
+        onClose={() => setSavedMessage(null)}
+      />
     </section>
   );
 }

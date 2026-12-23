@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Bell, Save, ShieldCheck, Sparkles, UserRound } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { Dialog } from "@/components/ui/Dialog";
 import type { ProfilePreferencesController } from "@/features/dashboard/hooks/profiles/useProfilePreferences";
 import { useTheme } from "@/hooks/useTheme";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -55,6 +56,7 @@ export function Preferences({
   saved,
   save,
 }: ProfilePreferencesController) {
+  const [savedMessage, setSavedMessage] = useState<string | null>(null);
   const { theme, toggle } = useTheme();
   const themeValue =
     preferences.theme ?? (theme === "light" ? "LIGHT" : "DARK");
@@ -68,6 +70,12 @@ export function Preferences({
   useEffect(() => {
     if (savedTheme && savedTheme !== theme) toggle();
   }, [savedTheme, theme, toggle]);
+
+  async function handleSave() {
+    if (await save()) {
+      setSavedMessage("Se guardaron tus preferencias.");
+    }
+  }
 
   return (
     <section className="content-section">
@@ -158,12 +166,18 @@ export function Preferences({
         <button
           className="button-primary"
           type="button"
-          onClick={save}
+          onClick={handleSave}
           disabled={!dirty || loading || saving}
         >
           <Save size={15} /> {saving ? "Guardando..." : "Guardar preferencias"}
         </button>
       </div>
+      <Dialog
+        open={savedMessage !== null}
+        title="Preferencias actualizadas"
+        message={savedMessage ?? ""}
+        onClose={() => setSavedMessage(null)}
+      />
     </section>
   );
 }

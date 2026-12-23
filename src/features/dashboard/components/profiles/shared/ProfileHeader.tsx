@@ -22,7 +22,7 @@ export function ProfileHeader({
       <div className="profile-identity">
         <div className="avatar-wrap">
           <img
-            src={profile.profileImage || "/public/user.jpg"}
+            src={profile.profileImage || "/user.jpg"}
             alt={`Foto de perfil de ${profile.firstName} ${profile.lastName}`}
             className="profile-avatar"
           />

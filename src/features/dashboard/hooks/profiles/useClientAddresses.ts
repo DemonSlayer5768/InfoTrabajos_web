@@ -41,12 +41,14 @@ export function useClientAddresses() {
     try {
       const address = await createMyAddress(data);
       setAddresses((current) => [...current, address]);
+      return true;
     } catch (cause) {
       setError(
         cause instanceof Error
           ? cause.message
           : "No se pudo guardar la dirección.",
       );
+      return false;
     }
   }
 

@@ -95,12 +95,14 @@ export function useProfilePreferences() {
         setSavedPreferences(preferences);
       }
       setSaved(true);
+      return true;
     } catch (cause) {
       setError(
         cause instanceof Error
           ? cause.message
           : "No se pudieron guardar tus preferencias.",
       );
+      return false;
     } finally {
       setSaving(false);
     }
